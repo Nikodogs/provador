@@ -47,6 +47,8 @@
   .sz .d.w{color:var(--warn)}
   .sz .d a{color:var(--marrom)}
   .sz .s{font-family:'Rubik Mono One',sans-serif;font-size:22px;color:var(--marrom);min-width:44px;text-align:right}
+  .grp{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 0}
+  .sz.kit{background:var(--areia);border-radius:12px;padding:12px;border:0;margin-top:8px}
   .empty{font-size:13px;color:var(--muted);padding:6px 0}
   .lead{background:var(--areia);border-color:#f1d9ad}
   .lead h2{font-size:14px}
@@ -198,7 +200,13 @@ function render(){
   const p=recommend('peitoral'),bw=recommend('bw'),c=recommend('coleira');
   const gs=p.size?(p.size==='PP'?'P':p.size):(st.chest<50?'P':st.chest<70?'M':'G');
   const line=(n,r,link,extra)=>`<div class="sz"><div><div class="n">${n}</div>${r.size?`<div class="d">${reg(r.row)}</div>`:`<div class="d w">${r.msg}</div>`}${r.warn?`<div class="d w">${r.warn}</div>`:''}${extra||''}<div class="d"><a href="${shop(link)}" target="_blank" rel="noopener">Ver na loja</a></div></div><div class="s">${r.size||'?'}</div></div>`;
+  const ks=p.size?(p.size==='PP'?'P':p.size):null;
+  const kit=(n,d,q)=>`<div class="sz kit"><div><div class="n">${n}</div><div class="d">${d}</div><div class="d"><a href="${shop(q)}" target="_blank" rel="noopener">Ver na loja</a></div></div><div class="s">${ks||'?'}</div></div>`;
   box.innerHTML=
+    `<p class="grp">Em kit</p>`+
+    kit('Kit Passeio','Peitoral H + Guia tradicional + Coleira de presente. Peça no tamanho do peitoral.','kit passeio')+
+    kit('Kit Mãos Livres','Peitoral H + Guia Mãos Livres + Coleira de presente. Peça no tamanho do peitoral.','kit maos livres')+
+    `<p class="grp">Ou separado</p>`+
     line('Peitoral H',p,'peitoral h',p.size==='PP'?'<div class="d">PP só em Shore, Horizon e Checkerboard.</div>':'')+
     line('Peitoral Better Walk (anti-puxão)',bw,'better walk')+
     line('Coleira',c,'coleira')+
